@@ -37,3 +37,80 @@
 --    statements in a normal sequential script generally execute in
 --    their specified order.
 -- 3. C# also supports declarative constructs such as LINQ.
+
+-- ============================================================
+-- GROUP BY: column order and number of result rows
+-- ============================================================
+--
+-- 1. Order of grouping columns
+--
+-- In an ordinary GROUP BY clause, the order of the grouping columns
+-- does not change which rows belong to each group.
+--
+-- SELECT DepartmentID, JobTitle, COUNT(*) AS EmployeeCount
+-- FROM Employee
+-- GROUP BY DepartmentID, JobTitle;
+--
+-- SELECT DepartmentID, JobTitle, COUNT(*) AS EmployeeCount
+-- FROM Employee
+-- GROUP BY JobTitle, DepartmentID;
+--
+-- Both queries produce the same groups and counts. However, the order
+-- of the returned rows is not guaranteed without ORDER BY, and the
+-- physical execution plans may differ.
+--
+-- Changing the actual grouping columns (rather than rearranging them)
+-- may change the result. Column order also matters in ROLLUP because
+-- it defines the subtotal hierarchy.
+--
+-- 2. GROUP BY and the number of rows
+--
+-- Without aggregation or grouping, a simple SELECT returns one row
+-- for each qualifying input row (assuming no DISTINCT or row limit).
+--
+-- SELECT Salary FROM Employee;
+--
+-- An aggregate query without GROUP BY treats the entire input as one
+-- group and returns one row, assuming no HAVING filter or row limit.
+--
+-- SELECT SUM(Salary) FROM Employee;
+--
+-- Adding GROUP BY divides that single group into smaller groups.
+-- The query then returns one row per distinct combination of grouping
+-- values, before any HAVING filter or row limit.
+--
+-- SELECT DepartmentID, SUM(Salary)
+-- FROM Employee
+-- GROUP BY DepartmentID;
+--
+-- Example: 100 employees across 5 departments.
+--
+-- SELECT Salary FROM Employee;                          -- 100 rows
+-- SELECT SUM(Salary) FROM Employee;                     --   1 row
+-- SELECT DepartmentID, SUM(Salary) FROM Employee
+-- GROUP BY DepartmentID;                               --   5 rows
+-- SELECT EmployeeID, SUM(Salary) FROM Employee
+-- GROUP BY EmployeeID;                                 -- 100 rows
+-- (assuming EmployeeID uniquely identifies each employee)
+--
+-- GROUP BY can therefore be understood from two perspectives:
+--   Compared with ungrouped detail rows, it reduces or preserves
+--   the row count.
+--   Compared with a single overall aggregate, it can increase
+--   the row count by returning one aggregate per group.
+--
+-- It restores the original number of rows only if every input row
+-- belongs to its own group. With no qualifying input rows, ordinary
+-- GROUP BY returns zero groups, whereas an ungrouped aggregate still
+-- returns one row (COUNT(*) = 0; SUM and AVG return NULL).
+--
+-- GROUP BY can also be used without aggregate functions to return
+-- distinct combinations of grouping columns.
+--
+-- SELECT DepartmentID FROM Employee GROUP BY DepartmentID;
+-- SELECT DISTINCT DepartmentID FROM Employee;
+--
+-- These two queries return the same set of department IDs.
+--
+-- GROUP BY is a SELECT query clause. SELECT queries containing it can
+-- also appear inside other statements, such as INSERT ... SELECT.
