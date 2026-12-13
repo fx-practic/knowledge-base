@@ -263,3 +263,138 @@
 -- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit
 -- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/update
 -- https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
+
+-- ============================================================
+-- MariaDB: expression result shapes and composability
+-- ============================================================
+--
+-- 1. Result shape versus method of construction
+--
+-- Classify expressions by what they supply, not by whether they
+-- contain a subquery. A subquery is a query nested inside another
+-- SQL statement or query. It is a way to construct a result,
+-- not a separate result type.
+--
+-- Result shape       | Ordinary construction    | Using a subquery
+-- -------------------+--------------------------+------------------------
+-- Scalar (one value) | 25, Salary, Salary * 1.1 | (SELECT MAX(Salary)
+--                    | ROUND(Salary, 2)         |  FROM Employee)
+-- Predicate          | Salary > 25, A AND B     | EXISTS (SELECT ...)
+-- (truth value)      | Salary IS NULL           | Salary > (SELECT ...)
+-- Row (tuple)        | (DepartmentID, JobID)    | (SELECT DeptID, JobID
+--                    |                          |  FROM Employee ...)
+-- Column (one-column | List: (10, 20, 30)       | (SELECT DrugID
+-- collection)        | in an IN predicate       |  FROM Drug ...)
+-- Table (rows and    | Employee, joins, views   | (SELECT * FROM Drug) d
+-- columns)           | and table constructors   |
+--
+-- A predicate has a logical result: TRUE, FALSE or UNKNOWN.
+-- In MariaDB, predicates can be represented by 1, 0 or NULL;
+-- they are a special scalar category, not a separate data shape.
+-- A scalar subquery can also supply a truth value. EXISTS, IN
+-- and comparisons with subqueries are predicates containing
+-- subqueries, rather than a separate "predicate subquery" type.
+-- A scalar subquery returns NULL if it returns no rows; more
+-- than one row is an error. Row subqueries have matching arity
+-- and at most one row when used in a single-row comparison.
+-- Column and table subqueries can return zero or many rows.
+-- A row-value list is not a general-purpose array variable.
+-- These are result shapes, not SQL storage types such as INT,
+-- VARCHAR, DATE or DECIMAL.
+--
+-- 2. Table-producing constructions
+--
+-- 2.1 Named sources: base table (including temporary table),
+--     view, CTE reference.
+--     Employee; EmployeeView; cte_name
+-- 2.2 Joined sources: table_reference JOIN table_reference ON ...
+--     Includes INNER, LEFT, RIGHT, CROSS, NATURAL, STRAIGHT_JOIN
+--     and nested joins. Comma-separated table references are a
+--     list of sources, with cross-product semantics before filtering.
+-- 2.3 Derived tables: a nested query with an alias.
+--     (SELECT * FROM Employee WHERE Salary > 25) AS e
+--     A query can also use GROUP BY or set operations
+--     (UNION, INTERSECT, EXCEPT) to produce a table.
+-- 2.4 Table functions: JSON_TABLE(...) AS jt (MariaDB 10.6+).
+-- 2.5 Table value constructors: literal rows.
+--     (VALUES (1, 2), (3, 4)) AS v (MariaDB 10.3.3+).
+--
+-- JOIN is an operation combining table references; it is not
+-- itself a separate query or statement. SELECT is a query;
+-- when nested in another query or statement it is a subquery.
+-- A table subquery used as a source is a derived table.
+-- Both joins and derived tables provide table-like results.
+-- They may be nested and combined.
+--
+-- 3. Where table references and query results can be used
+--
+-- SELECT ... FROM table_references
+-- UPDATE table_references SET ...
+-- DELETE target_table FROM table_references WHERE ...
+-- DELETE FROM target_table USING table_references WHERE ...
+-- table_reference JOIN table_reference ON ...
+--
+-- table_references is MariaDB's grammar term. A comma-separated
+-- list can contain joined or derived sources. Not every source
+-- is a valid modification target.
+--
+-- Other contexts consuming a query result (not arbitrary
+-- table_reference syntax):
+-- INSERT INTO target_table (...) SELECT ... FROM ...
+-- CREATE TABLE target_table AS SELECT ... FROM ...
+-- CREATE VIEW view_name AS SELECT ... FROM ...
+-- WITH cte_name AS (SELECT ...) SELECT ... FROM cte_name
+-- EXISTS (SELECT ...) -- tests whether any row exists
+-- IN (SELECT ...)     -- requires compatible column count
+--
+-- Common expected inputs:
+-- SELECT, GROUP BY, ORDER BY: value expressions.
+-- SET column = expression: scalar assignment value.
+-- ON, WHERE, HAVING: predicates / truth-valued expressions.
+-- IN: compatible value list or query; EXISTS: subquery.
+-- FROM, JOIN, multi-table UPDATE/DELETE: table references.
+--
+-- 4. Updatable versus non-updatable data sources
+--
+-- 4.1 Updatable: a supported target with identifiable underlying
+--     stored rows and assignable columns.
+--     Examples: base tables, qualifying views.
+--     Filtering does not inherently prevent updating.
+--     A joined UPDATE can modify a named base-table column:
+--
+--     UPDATE Employee e
+--     JOIN Department d ON e.DepartmentID = d.ID
+--     SET e.Salary = 25
+--     WHERE d.Name = 'IT';
+--
+--     MariaDB does not require every join to be one-to-one.
+--     If several joined rows match a target row, do not rely on
+--     which source value is chosen; make value selection unambiguous.
+--
+-- 4.2 Non-updatable targets: derived tables and CTE results,
+--     aggregated/grouped views, and other non-updatable views.
+--     A calculated result column (e.g. AVG(Salary)) cannot be
+--     assigned back to the original rows. There is no unique rule
+--     for converting the new average into individual salaries.
+--     DISTINCT, GROUP BY, HAVING, aggregate functions and set
+--     operations such as UNION can make a view non-updatable.
+--     A derived table can still supply values to a writable target.
+--
+--     UPDATE Employee
+--     SET Salary = 25
+--     WHERE DepartmentID IN (
+--         SELECT ID FROM Department WHERE Name = 'IT'
+--     );
+--
+--     A SELECT result is not itself a persistent editable table.
+--     Materialising it into a new table makes that new table
+--     writable, but does not update the original source tables.
+--     View updatability depends on MariaDB rules; an updatable
+--     view is not necessarily insertable or deletable in all cases.
+--     Check a view's IS_UPDATABLE in INFORMATION_SCHEMA.VIEWS.
+--
+-- Official MariaDB references:
+-- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
+-- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/subqueries
+-- https://mariadb.com/docs/server/server-usage/views/inserting-and-updating-with-views
+-- https://mariadb.com/docs/server/reference/sql-structure/sql-language-structure/table-value-constructors
