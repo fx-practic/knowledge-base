@@ -143,126 +143,119 @@
 -- They do not rename the underlying table in the database.
 
 -- ============================================================
--- SQL statement syntax: principal clauses and written order
+-- MariaDB statement syntax: principal clauses and written order
 -- ============================================================
 --
--- Notation: [ ] = optional; | = alternatives; ... = repetition
--- or abbreviated syntax. These are practical reference templates,
--- not the exhaustive formal grammar of every SQL dialect.
+-- [ ] = optional; | = alternatives; ... = repetition or abbreviation.
+-- These are practical syntax templates, not exhaustive formal grammar.
+-- Some features require particular MariaDB versions.
+-- Check your installed version: SELECT VERSION();
 --
--- 1. SELECT: retrieve data (main standard SQL clauses)
+-- 1. SELECT: retrieve data
 --
+-- [WITH ...]
 -- SELECT [ALL | DISTINCT] expression1, expression2, ...
--- FROM table1
--- [JOIN table2 ON condition]
+-- [FROM table1
+--     [JOIN table2 ON condition] ...]
 -- [WHERE condition]
 -- [GROUP BY expression1, expression2, ...]
 -- [HAVING condition]
 -- [ORDER BY expression1 [ASC | DESC], ...]
--- [OFFSET row_count ROWS]
--- [FETCH FIRST row_count ROWS ONLY];
+-- [LIMIT row_count [OFFSET offset]];
 --
--- JOIN can be repeated. Other join forms include INNER JOIN,
--- LEFT JOIN, RIGHT JOIN, FULL JOIN and CROSS JOIN (support varies).
+-- Alternative pagination: LIMIT offset, row_count.
+-- MariaDB 10.6+ also supports OFFSET ... ROWS FETCH ... ROWS ONLY.
+-- JOIN may be INNER, LEFT, RIGHT or CROSS JOIN; a CROSS JOIN
+-- need not have an ON condition. FROM may also list comma-separated
+-- tables, with their matching conditions expressed in WHERE.
 -- DISTINCT is a SELECT modifier, not a separate clause.
--- Some queries do not require FROM. WITH, set operations and
--- other specialised clauses are omitted from this template.
--- MySQL uses LIMIT row_count [OFFSET offset] after ORDER BY
--- instead of standard OFFSET/FETCH syntax.
 --
--- SELECT: specify returned expressions or columns.
--- FROM/JOIN: specify and combine source tables.
--- WHERE: filter individual rows.
--- GROUP BY: group rows.
--- HAVING: filter groups.
--- ORDER BY: sort the result.
--- OFFSET/FETCH: skip and limit result rows.
+-- 2. UPDATE: modify existing data
 --
--- 2. UPDATE: modify existing data (basic standard SQL)
+-- Single-table syntax (main clauses):
 --
--- UPDATE table_name
--- SET column1 = expression1,
---     column2 = expression2, ...
--- [WHERE condition];
---
--- MySQL single-table UPDATE:
---
--- [WITH ...]
--- UPDATE table_name
--- SET column1 = expression1, ...
+-- UPDATE [LOW_PRIORITY] [IGNORE] table_name
+-- SET column1 = expression1, column2 = expression2, ...
 -- [WHERE condition]
 -- [ORDER BY ...]
 -- [LIMIT row_count];
 --
--- MySQL joined UPDATE:
+-- Joined UPDATE:
 --
--- [WITH ...]
 -- UPDATE table1
 -- JOIN table2 ON condition
 -- SET table1.column1 = expression1, ...
 -- [WHERE condition];
 --
--- MySQL does not allow ORDER BY or LIMIT in multi-table UPDATE.
--- MySQL can also update columns in multiple joined target tables.
+-- Alternatively, use comma-separated tables and a WHERE condition:
 --
--- PostgreSQL UPDATE:
+-- UPDATE table1, table2
+-- SET table1.column1 = expression1
+-- WHERE table1.key_column = table2.key_column
+--   AND other_condition;
 --
--- [WITH ...]
--- UPDATE table1
--- SET column1 = expression1, ...
--- [FROM table2, ...]
--- [WHERE condition]
--- [RETURNING ...];
+-- Multiple joined tables may be updated in the same statement.
+-- MariaDB supports ORDER BY and LIMIT in multi-table UPDATE
+-- from version 10.3.2; older versions do not.
+-- WITH preceding UPDATE is version-dependent (MariaDB 12.3+).
+--
+-- A subquery can also determine the target rows:
+--
+-- UPDATE Prescription
+-- SET Notes = 'Review required'
+-- WHERE DrugID IN (
+--     SELECT DrugID FROM Drug WHERE DrugName = 'Ibuprofen'
+-- );
 --
 -- UPDATE applies the same assignment expressions to selected rows,
--- but their resulting values can differ, e.g. SET Salary = Salary * 1.10.
+-- but results may differ, e.g. SET Salary = Salary * 1.10.
 -- A basic UPDATE can affect zero, one or many rows.
--- Without WHERE, a basic UPDATE targets all rows.
+-- Without WHERE, an unrestricted single-table UPDATE targets all rows.
 --
 -- 3. ALTER TABLE: modify table structure
 --
--- ALTER TABLE table_name action;
+-- ALTER TABLE [IF EXISTS] table_name
+--     action [, action] ...;
 --
--- Main MySQL actions:
--- ADD [COLUMN] column_name column_definition
--- DROP [COLUMN] column_name
--- MODIFY [COLUMN] column_name column_definition
--- RENAME COLUMN old_name TO new_name
+-- Main actions:
+-- ADD [COLUMN] [IF NOT EXISTS] column_name column_definition
+--     [FIRST | AFTER other_column]
+-- DROP [COLUMN] [IF EXISTS] column_name
+-- MODIFY [COLUMN] [IF EXISTS] column_name column_definition
+--     [FIRST | AFTER other_column]
 -- CHANGE [COLUMN] old_name new_name column_definition
+-- RENAME COLUMN old_name TO new_name
+-- ALTER [COLUMN] column_name SET DEFAULT value
+-- ALTER [COLUMN] column_name DROP DEFAULT
 -- ADD PRIMARY KEY (column1, ...)
 -- ADD [CONSTRAINT constraint_name] FOREIGN KEY (column1, ...)
 --     REFERENCES other_table (column1, ...)
--- ADD CONSTRAINT constraint_name constraint_definition
+-- ADD CONSTRAINT constraint_name CHECK (condition)
+-- DROP PRIMARY KEY
+-- DROP FOREIGN KEY constraint_name
 -- DROP CONSTRAINT constraint_name
--- RENAME TO new_table_name
+-- RENAME [TO] new_table_name
 --
--- Constraint removal syntax varies by constraint type and dialect
--- (e.g. DROP PRIMARY KEY, DROP FOREIGN KEY name in MySQL).
---
--- 4. MODIFY COLUMN: change an existing column definition (MySQL)
+-- 4. MODIFY COLUMN: change an existing column definition
 --
 -- ALTER TABLE table_name
 -- MODIFY [COLUMN] column_name data_type
 -- [NOT NULL]
--- [DEFAULT value];
+-- [DEFAULT value]
+-- [FIRST | AFTER other_column];
 --
 -- Example:
 -- ALTER TABLE Students
 -- MODIFY COLUMN StudentName VARCHAR(100) NOT NULL;
 --
 -- MODIFY COLUMN is an ALTER TABLE action, not a standalone statement.
--- Restate existing column attributes that must be retained when
--- using MySQL MODIFY. PostgreSQL instead uses ALTER COLUMN actions.
+-- Restate all column attributes that must be retained.
 --
 -- SELECT and UPDATE operate on data; ALTER TABLE and MODIFY COLUMN
 -- operate on database structure.
 --
--- Official syntax references (full dialect-specific grammar):
--- MySQL:
--- https://dev.mysql.com/doc/refman/8.4/en/select.html
--- https://dev.mysql.com/doc/refman/8.4/en/update.html
--- https://dev.mysql.com/doc/refman/8.4/en/alter-table.html
--- PostgreSQL:
--- https://www.postgresql.org/docs/current/sql-select.html
--- https://www.postgresql.org/docs/current/sql-update.html
--- https://www.postgresql.org/docs/current/sql-altertable.html
+-- Official MariaDB documentation:
+-- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data
+-- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit
+-- https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/update
+-- https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
