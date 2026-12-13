@@ -265,32 +265,27 @@ This is a transitive dependency.
 
 ### Functional dependencies are not removed
 
-Normalization does **not** try to eliminate functional dependencies themselves. Functional dependencies are necessary.
+> **Normalisation is not about removing dependencies. Functional dependencies are fundamental to relational database design. The purpose of normalisation is to organise dependencies correctly.**
 
-The goal is to place attributes in tables where their dependency is appropriate.
+The practical rule for a typical table with a single candidate key is:
 
-A useful way to think about the final result is:
+> **Every non-key attribute should depend on the key, the whole key, and nothing but the key.**
 
-> **In a properly normalized table, every non-key attribute is functionally dependent on the whole Primary Key, and there are no other non-key functional dependencies inside the table.**
+This means that every non-key attribute is fully functionally dependent on the Primary Key, rather than on only part of the key or on another non-key attribute.
 
-In practical 3NF terms, this means:
-
-- a non-key attribute must not depend on only part of a composite Primary Key;
-- a non-key attribute must not depend on another non-key attribute.
-
-So a dependency such as:
+For example:
 
 ```text
 VisitID -> VisitDate
 ```
 
-is good when `VisitID` is the Primary Key of `Visit`.
+This is a desirable dependency when `VisitID` is the Primary Key of `Visit`.
 
-Normalization removes the **wrong placement of dependencies**, not dependency itself.
+- **2NF** eliminates partial dependencies of non-prime attributes on candidate keys.
+- **3NF** eliminates inappropriate transitive dependencies.
+- Normalisation reorganises attributes into appropriate relations rather than trying to eliminate the underlying data dependencies.
 
-- **2NF** removes a dependency on only part of a composite Primary Key.
-- **3NF** removes a dependency of a non-key attribute on another non-key attribute.
-- After moving the attributes, the functional dependency still exists, but it exists in the correct table.
+**Formal clarification:** A normalised table does not literally have only one functional dependency. Each candidate key determines all attributes, and trivial dependencies also exist. In 3NF, for every non-trivial dependency X -> A, X must be a superkey or A must be a prime attribute (part of a candidate key). BCNF is stricter: every determinant of a non-trivial functional dependency must be a superkey. Dependency preservation is a separate desirable property of a decomposition and is not guaranteed in BCNF.
 
 ### A Foreign Key does not have to be part of the Primary Key
 
