@@ -17,7 +17,7 @@
 ### SELECT
 
 ```sql
-[WITH ...]
+[WITH cte_name AS (query) [, another_cte AS (query), ...]]
 SELECT [ALL | DISTINCT] expression1, expression2, ...
 [FROM table_reference [, table_reference] ...]
 [WHERE condition]
@@ -49,6 +49,41 @@ JOIN table3 ON condition
 | LIMIT / OFFSET | Limit / skip rows |
 
 Alternative: `LIMIT offset, row_count`. MariaDB 10.6+ also supports SQL-standard OFFSET/FETCH syntax.
+
+### WITH — Common Table Expression (CTE)
+
+```sql
+WITH cte_name AS (query)
+     [, another_cte AS (query), ...]
+SELECT ...;
+```
+
+**After `AS`, a query in parentheses is required. A table name alone is not allowed.**
+
+Incorrect: `WITH p AS Patient`.
+
+**Example 1 — one CTE:**
+
+```sql
+WITH AdultPatients AS (
+    SELECT * FROM Patient WHERE Age >= 18
+)
+SELECT * FROM AdultPatients;
+```
+
+**Example 2 — multiple CTEs:**
+
+```sql
+WITH p AS (SELECT * FROM Patient),
+     d AS (SELECT * FROM Drug)
+SELECT * FROM p, d;
+```
+
+A CTE is a named query result available only within the current statement. For simply shortening a table name, use a table alias instead:
+
+```sql
+SELECT * FROM Patient AS p;
+```
 
 ### UPDATE
 
