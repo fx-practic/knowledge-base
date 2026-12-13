@@ -114,3 +114,30 @@
 --
 -- GROUP BY is a SELECT query clause. SELECT queries containing it can
 -- also appear inside other statements, such as INSERT ... SELECT.
+
+-- ============================================================
+-- Table aliases
+-- ============================================================
+--
+-- A table alias is an alternative name for a table reference within
+-- a query. Declare it when introducing the table as a data source,
+-- for example in FROM or JOIN.
+--
+-- FROM Students s
+-- FROM Students AS s
+--
+-- AS is optional in many SQL dialects. Some, such as Oracle SQL,
+-- do not support AS for table aliases.
+--
+-- SELECT s.StudentName, c.CourseName
+-- FROM Students s
+-- JOIN Courses c ON s.CourseID = c.CourseID
+-- WHERE s.Age > 18;
+--
+-- Declare an alias once per table reference, then use it to qualify
+-- column names in SELECT, ON, WHERE, GROUP BY, HAVING and ORDER BY.
+-- Do not redeclare the alias in these clauses.
+--
+-- Aliases are particularly useful in self-joins, where the same
+-- table is introduced more than once with different aliases.
+-- They do not rename the underlying table in the database.
