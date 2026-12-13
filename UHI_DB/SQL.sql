@@ -1,0 +1,39 @@
+-- SQL: Declarative Programming and Query Execution
+--
+-- Unlike typical imperative C# code, where I specify how a task should
+-- be performed, in SQL I specify what result I want to obtain.
+--
+-- SQL is a declarative language. The database engine decides how to
+-- retrieve and process the data. Its query optimiser evaluates possible
+-- execution plans and chooses one it estimates to be efficient.
+--
+-- The order in which SQL clauses are written does not necessarily
+-- correspond to their logical processing order or physical execution order.
+--
+-- Example:
+--
+-- SELECT DepartmentID, COUNT(*) AS EmployeeCount
+-- FROM Employee
+-- WHERE IsActive = 1
+-- GROUP BY DepartmentID
+-- HAVING COUNT(*) > 5
+-- ORDER BY EmployeeCount DESC;
+--
+-- Written order:
+-- SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY
+--
+-- Logical processing order:
+-- FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY
+--
+-- Physical execution order:
+-- Determined by the database engine and its query execution plan.
+-- The optimiser may use indexes, reorder joins or push filters closer
+-- to the data source, provided the semantics of the query are preserved.
+--
+-- Important distinctions:
+-- 1. The optimiser chooses an estimated efficient plan, not necessarily
+--    the fastest possible plan.
+-- 2. This flexibility concerns operations within a query. Separate SQL
+--    statements in a normal sequential script generally execute in
+--    their specified order.
+-- 3. C# also supports declarative constructs such as LINQ.
