@@ -155,8 +155,7 @@
 --
 -- [WITH ...]
 -- SELECT [ALL | DISTINCT] expression1, expression2, ...
--- [FROM table1
---     [JOIN table2 ON condition] ...]
+-- [FROM table_reference [, table_reference] ...]
 -- [WHERE condition]
 -- [GROUP BY expression1, expression2, ...]
 -- [HAVING condition]
@@ -165,9 +164,14 @@
 --
 -- Alternative pagination: LIMIT offset, row_count.
 -- MariaDB 10.6+ also supports OFFSET ... ROWS FETCH ... ROWS ONLY.
+-- A table_reference can be a table name, a derived table or a join.
+-- Examples of FROM syntax:
+-- FROM table1, table2, ...
+-- FROM table1 JOIN table2 ON condition
+-- FROM table1 JOIN table2 ON condition JOIN table3 ON condition
 -- JOIN may be INNER, LEFT, RIGHT or CROSS JOIN; a CROSS JOIN
--- need not have an ON condition. FROM may also list comma-separated
--- tables, with their matching conditions expressed in WHERE.
+-- need not have an ON condition. With comma-separated tables,
+-- matching conditions can be expressed in WHERE.
 -- DISTINCT is a SELECT modifier, not a separate clause.
 --
 -- 2. UPDATE: modify existing data
