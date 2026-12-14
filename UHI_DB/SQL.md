@@ -416,6 +416,24 @@ WHERE s.Age > 18;
 
 AS is optional in MariaDB table aliases. Aliases are useful for self-joins and do not rename stored tables.
 
+### Aliases after JOIN in UPDATE
+
+```sql
+UPDATE prescription pr
+JOIN drug d ON d.drug_id = pr.drug_id
+SET pr.quantity = 25
+WHERE d.drug_name = 'Aspirin';
+```
+
+**The JOIN result does not automatically receive its own name or alias.** The aliases `pr` and `d` continue to refer to their original tables.
+
+| Reference | Meaning |
+|---|---|
+| `pr.quantity` | Column of `prescription` |
+| `d.drug_name` | Column of `drug` |
+
+Columns from both tables are available after the JOIN. `pr` does not become an alias for the combined result; it remains an alias for `prescription`. The `SET` clause identifies which original table and column to update.
+
 ## Official MariaDB references
 
 - [SELECT](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/select)
