@@ -1,22 +1,5 @@
 # MariaDB — SQL learning notes
 
-# SQL: WRITTEN ORDER ≠ LOGICAL PROCESSING ORDER
-
-| Step | Written order | Logical processing order |
-|---:|---|---|
-| 1 | **SELECT** | **FROM** |
-| 2 | **FROM** | **WHERE** |
-| 3 | **WHERE** | **GROUP BY** |
-| 4 | **GROUP BY** | **HAVING** |
-| 5 | **HAVING** | **SELECT** |
-| 6 | **ORDER BY** | **ORDER BY** |
-
-**JOIN is part of FROM. Aggregate functions such as AVG() and COUNT() operate on the groups formed by GROUP BY, even though they are written in SELECT before GROUP BY.**
-
-DISTINCT is applied to the selected result; LIMIT restricts the final result after sorting, if specified.
-
-**PHYSICAL EXECUTION ORDER IS DETERMINED BY THE DATABASE OPTIMISER.** The table above describes the simplified logical semantics, not the physical execution plan.
-
 ## Contents
 
 1. [Statement syntax](#1-statement-syntax)
@@ -376,11 +359,9 @@ HAVING COUNT(*) > 5
 ORDER BY EmployeeCount DESC;
 ```
 
-| Order | Sequence |
-|---|---|
-| Written | SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY |
-| Logical (simplified) | FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY |
-| Physical | Determined by optimiser (indexes, join reordering, filter pushdown, etc.) |
+See [Written Order and Logical Order](written-order-and-logical-order.md) for the clause sequence.
+
+Physical execution is determined by the optimiser (indexes, join reordering, filter pushdown, etc.).
 
 Separate statements in a sequential script generally execute in their specified order. C# also supports declarative constructs such as LINQ.
 
