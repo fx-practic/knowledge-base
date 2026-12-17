@@ -15,6 +15,7 @@
 | **Pristine** | /ˈprɪstiːn/ | первозданный, безупречно чистый |
 | **Sloshing** | /ˈslɒʃɪŋ/ | плескание, переливание жидкости из стороны в сторону |
 | **Soiling** | /ˈsɔɪlɪŋ/ | загрязнение, пачканье |
+| **Sprung** (spring – sprang – sprung) | /sprʌŋ/ | возникший, выскочивший; spring a leak — дать течь |
 | **Staggered** | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением |
 | **Swamped** | /swɒmpt/ | затопленный, заваленный работой |
 | **Swirling** | /ˈswɜːlɪŋ/ | кружащийся, вихрящийся |
@@ -36,6 +37,7 @@
 | The beach was **pristine**. | Пляж был первозданно чистым. |
 | Water was **sloshing** around in the bucket. | Вода плескалась в ведре. |
 | Avoid **soiling** your clothes. | Старайся не пачкать одежду. |
+| New problems have **sprung up**. | Возникли новые проблемы. |
 | I was **staggered** by the news. | Я был ошеломлён новостью. |
 | I'm **swamped** with work. | Я завален работой. |
 | The leaves were **swirling** in the wind. | Листья кружились на ветру. |
