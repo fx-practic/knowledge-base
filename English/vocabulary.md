@@ -10,6 +10,7 @@
 | flask | /flɑːsk/ | колба, фляжка, термос | A flask of hot tea. |
 | gobbled (gobble) | /ˈɡɒbəld/ | жадно проглотил, съел | He gobbled up his dinner. |
 | impose | /ɪmˈpəʊz/ | навязывать, налагать, вводить | They imposed new restrictions. |
+| nurdles (nurdle) | /ˈnɜːdəlz/ | мелкие пластиковые гранулы, сырьё для производства пластика | Thousands of nurdles washed ashore. |
 | pristine | /ˈprɪstiːn/ | первозданный, безупречно чистый | The beach was pristine. |
 | sloshing (slosh) | /ˈslɒʃɪŋ/ | плескание, переливание жидкости из стороны в сторону | Water was sloshing around in the bucket. |
 | soiling (soil) | /ˈsɔɪlɪŋ/ | загрязнение, пачканье | Avoid soiling your clothes. |
