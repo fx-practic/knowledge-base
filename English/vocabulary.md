@@ -13,6 +13,7 @@
 | pristine | /ˈprɪstiːn/ | первозданный, безупречно чистый | The beach was pristine. |
 | sloshing (slosh) | /ˈslɒʃɪŋ/ | плескание, переливание жидкости из стороны в сторону | Water was sloshing around in the bucket. |
 | soiling (soil) | /ˈsɔɪlɪŋ/ | загрязнение, пачканье | Avoid soiling your clothes. |
+| sprung (spring – sprang – sprung) | /sprʌŋ/ | возникший, выскочивший; spring a leak — дать течь | New problems have sprung up. |
 | staggered (stagger) | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением | I was staggered by the news. |
 | swamped (swamp) | /swɒmpt/ | затопленный, заваленный работой | I'm swamped with work. |
 | swirling (swirl) | /ˈswɜːlɪŋ/ | кружащийся, вихрящийся | The leaves were swirling in the wind. |
