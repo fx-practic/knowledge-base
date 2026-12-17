@@ -2,6 +2,9 @@
 
 | Word | British IPA | Russian translation | Example |
 |---|---|---|---|
+| clog | /klɒɡ/ | засорять, закупоривать, забивать; сабо (сущ.) | Leaves clog the drains. |
+| clogged | /klɒɡd/ | засорённый, закупоренный | The pipe is clogged. |
+| clogging | /ˈklɒɡɪŋ/ | засорение, закупоривание | Plastic waste is clogging the rivers. |
 | dumped (dump) | /dʌmpt/ | выброшенный, сброшенный, брошенный | They dumped the rubbish. |
 | flack (also flak for criticism) | /flæk/ | критика; PR-агент (flack) | He took a lot of flak. |
 | flask | /flɑːsk/ | колба, фляжка, термос | A flask of hot tea. |
