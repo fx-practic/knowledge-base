@@ -18,3 +18,19 @@
 | staggered (stagger) | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением | I was staggered by the news. |
 | swamped (swamp) | /swɒmpt/ | затопленный, заваленный работой | I'm swamped with work. |
 | swirling (swirl) | /ˈswɜːlɪŋ/ | кружащийся, вихрящийся | The leaves were swirling in the wind. |
+
+## Idioms and expressions
+
+| Idiom | British IPA | Russian translation | Example |
+|---|---|---|---|
+| be caught red-handed | /bi kɔːt ˌred ˈhændɪd/ | быть пойманным с поличным | He was caught red-handed stealing money. |
+| be snowed under | /bi ˌsnəʊd ˈʌndə/ | быть заваленным работой, делами | I'm snowed under with work. |
+| be up in the air | /bi ʌp ɪn ði eə/ | оставаться неопределённым, нерешённым | Our holiday plans are still up in the air. |
+| bucket list | /ˈbʌkɪt lɪst/ | список того, что хочется сделать в жизни | Visiting Japan is on my bucket list. |
+| every cloud has a silver lining | /ˈevri klaʊd hæz ə ˌsɪlvə ˈlaɪnɪŋ/ | нет худа без добра | I lost my job but found a better one; every cloud has a silver lining. |
+| have itchy feet | /hæv ˌɪtʃi ˈfiːt/ | хотеть путешествовать, сменить обстановку | I've got itchy feet again and want to travel. |
+| off the beaten track | /ɒf ðə ˌbiːtən ˈtræk/ | вдали от популярных туристических маршрутов | We found a village off the beaten track. |
+| once in a blue moon | /wʌns ɪn ə ˌbluː ˈmuːn/ | очень редко, раз в сто лет | We eat out once in a blue moon. |
+| out of the blue | /ˌaʊt əv ðə ˈbluː/ | неожиданно, как гром среди ясного неба | She called me out of the blue. |
+| save for a rainy day | /seɪv fər ə ˌreɪni ˈdeɪ/ | откладывать на чёрный день | I try to save some money for a rainy day. |
+| show your true colours | /ʃəʊ jɔː ˌtruː ˈkʌləz/ | показать своё истинное лицо | He showed his true colours when things went wrong. |
