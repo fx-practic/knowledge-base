@@ -4,16 +4,19 @@
 
 | Word | British IPA | Russian translation |
 |---|---|---|
-| **Staggered** | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением |
-| **Pristine** | /ˈprɪstiːn/ | первозданный, безупречно чистый |
+| **Clog** | /klɒɡ/ | засорять, закупоривать, забивать; сабо (сущ.) |
+| **Clogged** | /klɒɡd/ | засорённый, закупоренный |
+| **Clogging** | /ˈklɒɡɪŋ/ | засорение, закупоривание |
 | **Dumped** | /dʌmpt/ | выброшенный, сброшенный, брошенный |
 | **Flack** | /flæk/ | критика (также flak); PR-агент |
 | **Flask** | /flɑːsk/ | колба, фляжка, термос |
-| **Soiling** | /ˈsɔɪlɪŋ/ | загрязнение, пачканье |
-| **Swamped** | /swɒmpt/ | затопленный, заваленный работой |
-| **Swirling** | /ˈswɜːlɪŋ/ | кружащийся, вихрящийся |
 | **Gobbled** | /ˈɡɒbəld/ | жадно проглотил, сожрал |
 | **Impose** | /ɪmˈpəʊz/ | навязывать, налагать, вводить ограничения |
+| **Pristine** | /ˈprɪstiːn/ | первозданный, безупречно чистый |
+| **Soiling** | /ˈsɔɪlɪŋ/ | загрязнение, пачканье |
+| **Staggered** | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением |
+| **Swamped** | /swɒmpt/ | затопленный, заваленный работой |
+| **Swirling** | /ˈswɜːlɪŋ/ | кружащийся, вихрящийся |
 
 **Swamp** — болото. **Swamped** также часто употребляется в переносном смысле.
 
@@ -21,13 +24,23 @@
 
 | English | Russian |
 |---|---|
-| I was **staggered** by the news. | Я был ошеломлён новостью. |
-| The beach was **pristine**. | Пляж был первозданно чистым. |
+| Leaves **clog** the drains. | Листья засоряют водостоки. |
+| The pipe is **clogged**. | Труба засорена. |
+| Plastic waste is **clogging** the rivers. | Пластиковые отходы засоряют реки. |
 | They **dumped** the rubbish. | Они выбросили мусор. |
 | He took a lot of **flak**. | Он подвергся серьёзной критике. |
 | A **flask** of hot tea. | Термос горячего чая. |
-| Avoid **soiling** your clothes. | Старайся не пачкать одежду. |
-| I'm **swamped** with work. | Я завален работой. |
-| The leaves were **swirling** in the wind. | Листья кружились на ветру. |
 | He **gobbled up** his dinner. | Он жадно съел свой ужин. |
 | They **imposed** new restrictions. | Они ввели новые ограничения. |
+| The beach was **pristine**. | Пляж был первозданно чистым. |
+| Avoid **soiling** your clothes. | Старайся не пачкать одежду. |
+| I was **staggered** by the news. | Я был ошеломлён новостью. |
+| I'm **swamped** with work. | Я завален работой. |
+| The leaves were **swirling** in the wind. | Листья кружились на ветру. |
+
+## Soiling vs clogging
+
+**Soiling** — загрязнение поверхности. **Clogging** — засорение, препятствующее прохождению жидкости или воздуха.
+
+- The oil is soiling the filter. — Масло загрязняет фильтр.
+- The dirt is clogging the filter. — Грязь забивает фильтр.
