@@ -13,6 +13,7 @@
 | **Gobbled** | /ˈɡɒbəld/ | жадно проглотил, сожрал |
 | **Impose** | /ɪmˈpəʊz/ | навязывать, налагать, вводить ограничения |
 | **Pristine** | /ˈprɪstiːn/ | первозданный, безупречно чистый |
+| **Sloshing** | /ˈslɒʃɪŋ/ | плескание, переливание жидкости из стороны в сторону |
 | **Soiling** | /ˈsɔɪlɪŋ/ | загрязнение, пачканье |
 | **Staggered** | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением |
 | **Swamped** | /swɒmpt/ | затопленный, заваленный работой |
@@ -33,6 +34,7 @@
 | He **gobbled up** his dinner. | Он жадно съел свой ужин. |
 | They **imposed** new restrictions. | Они ввели новые ограничения. |
 | The beach was **pristine**. | Пляж был первозданно чистым. |
+| Water was **sloshing** around in the bucket. | Вода плескалась в ведре. |
 | Avoid **soiling** your clothes. | Старайся не пачкать одежду. |
 | I was **staggered** by the news. | Я был ошеломлён новостью. |
 | I'm **swamped** with work. | Я завален работой. |
@@ -44,3 +46,7 @@
 
 - The oil is soiling the filter. — Масло загрязняет фильтр.
 - The dirt is clogging the filter. — Грязь забивает фильтр.
+
+## Sloshing vs swirling
+
+**Sloshing** — плескание жидкости из стороны в сторону. **Swirling** — круговое, вихревое движение.
