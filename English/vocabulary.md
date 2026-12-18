@@ -6,6 +6,7 @@
 | clogged | /klɒɡd/ | засорённый, закупоренный | The pipe is clogged. |
 | clogging | /ˈklɒɡɪŋ/ | засорение, закупоривание | Plastic waste is clogging the rivers. |
 | dumped (dump) | /dʌmpt/ | выброшенный, сброшенный, брошенный | They dumped the rubbish. |
+| excessive | /ɪkˈsesɪv/ | чрезмерный, избыточный | Avoid excessive complexity in software. |
 | flack (also flak for criticism) | /flæk/ | критика; PR-агент (flack) | He took a lot of flak. |
 | flask | /flɑːsk/ | колба, фляжка, термос | A flask of hot tea. |
 | gobbled (gobble) | /ˈɡɒbəld/ | жадно проглотил, съел | He gobbled up his dinner. |
