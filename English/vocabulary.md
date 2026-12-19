@@ -13,6 +13,8 @@
 | impose | /ɪmˈpəʊz/ | навязывать, налагать, вводить | They imposed new restrictions. |
 | nurdles (nurdle) | /ˈnɜːdəlz/ | мелкие пластиковые гранулы, сырьё для производства пластика | Thousands of nurdles washed ashore. |
 | pristine | /ˈprɪstiːn/ | первозданный, безупречно чистый | The beach was pristine. |
+| resemble | /rɪˈzembəl/ | быть похожим на, напоминать | He resembles his father. |
+| resemblance | /rɪˈzembləns/ | сходство, похожесть | There is a strong resemblance between them. |
 | sloshing (slosh) | /ˈslɒʃɪŋ/ | плескание, переливание жидкости из стороны в сторону | Water was sloshing around in the bucket. |
 | soiling (soil) | /ˈsɔɪlɪŋ/ | загрязнение, пачканье | Avoid soiling your clothes. |
 | sprung (spring – sprang – sprung) | /sprʌŋ/ | возникший, выскочивший; spring a leak — дать течь | New problems have sprung up. |
