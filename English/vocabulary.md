@@ -23,6 +23,7 @@
 | staggered (stagger) | /ˈstæɡəd/ | ошеломлённый; пошатнувшийся; расположенный со смещением | I was staggered by the news. |
 | swamped (swamp) | /swɒmpt/ | затопленный, заваленный работой | I'm swamped with work. |
 | swirling (swirl) | /ˈswɜːlɪŋ/ | кружащийся, вихрящийся | The leaves were swirling in the wind. |
+| traversing (traverse) | /trəˈvɜːsɪŋ/ | прохождение, пересечение; обход, последовательный перебор (в программировании) | The report engine calculates the average by traversing the records returned by the SQL query. |
 
 ## Idioms and expressions
 
